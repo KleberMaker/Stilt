@@ -1,0 +1,76 @@
+name: Assemble Stilt media
+on:
+  push:
+    branches: [stilt-media-assembly]
+    paths: ['.media/*.ready']
+permissions:
+  contents: write
+concurrency:
+  group: stilt-publish
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: github.repository == 'KleberMaker/Stilt'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - name: Read incoming media
+        uses: actions/checkout@v4
+        with:
+          path: incoming
+          persist-credentials: false
+      - name: Read the destination branch
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          path: project
+      - name: Verify the original files and publish completed scenes
+        shell: bash
+        run: |
+          set -euo pipefail
+          assemble() {
+            local name="$1" digest="$2" count="$3"
+            local dest="project/$name"
+            if [[ ! -f "incoming/.media/$name.part01" ]]; then return 0; fi
+            if [[ -e "$dest" ]]; then
+              echo "$digest  $dest" | sha256sum --check
+              return 0
+            fi
+            mkdir -p "$(dirname "$dest")"
+            for ((i=1; i<=count; i++)); do
+              printf -v suffix '%02d' "$i"
+              cat "incoming/.media/$name.part$suffix" >> "$dest"
+            done
+            echo "$digest  $dest" | sha256sum --check
+            git -C project add -- "$name"
+          }
+          assemble 'Etude/Stilt-Echassier.blend' 'ce4571c516a3e97c02452d2f0a77759e1e02e8334d50dbe480ca8eab56fab4e1' 2
+          assemble 'Littoral/Stilt-Littoral.blend' 'b0fc5401b59cc1cf7c9a3705e007d77af89a08f79525cf41b716881aa06757ae' 3
+          assemble 'Littoral/V2/4K30/Stilt-Littoral-4K30.blend' '162a7729f51df30e92d887564adca84a3d5e39a19767ad37160d3e2975c7ed28' 4
+          assemble 'Littoral/V2/Stilt-Littoral-V2.blend' '232b02793bc289be19d146ae6c6a0dcb4949f0ec0f7b33f99761291905790f80' 4
+          assemble 'Stilt-Travelling.blend' '80d5d93b6d12b68d1aefedfc2232b63b0901cfd5843c7f4689ba0f35a5273d24' 2
+          assemble 'Stilt-Travelling.mp4' '677fb62791373e29b61a7e16db95033d1af6027d5fad886b4b152e6551cdc01f' 2
+          cd project
+          if ! git diff --cached --quiet; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit -m "Add verified native Blender scenes and studio camera render"
+            git push origin HEAD:main
+          fi
+      - name: Publish the 4K master as an individual release download
+        if: hashFiles('incoming/.media/film.ready') != ''
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          film=Stilt-Littoral-4K30.mp4
+          cat incoming/.media/Littoral/V2/4K30/"$film".part?? > "$film"
+          echo "7c20ff6d4ba324382ab0dfaa0285d9e25e434e5332b80a28e64152daaf827658  $film" | sha256sum --check
+          test -f project/Etude/Stilt-Echassier.blend
+          test -f project/Stilt-Travelling.blend
+          test -f project/Littoral/Stilt-Littoral.blend
+          test -f project/Littoral/V2/Stilt-Littoral-V2.blend
+          test -f project/Littoral/V2/4K30/Stilt-Littoral-4K30.blend
+          gh release create stilt-v1 "$film" --repo KleberMaker/Stilt --target "$(git -C project rev-parse HEAD)" --title "Stilt · La grève | 4K UHD" --notes "25 seconds at 30 fps. The 4K film follows the initial model study and subsequent direction on movement, lighting and camera work. The editable scenes and production scripts are on main."
