@@ -16,7 +16,7 @@ The original modelling brief and a complete interaction log aren't included here
 
 [![Stilt on the shore, from the 4K master](Littoral/V2/4K30/Stilt-Littoral-4K-Apercu.png)](Littoral/V2/Stilt-Littoral-V2-480p24.mp4)
 
-[Quick preview · 480p](Littoral/V2/Stilt-Littoral-V2-480p24.mp4)
+**[Download the 4K film · 25 s · 30 fps](https://github.com/KleberMaker/Stilt/releases/download/stilt-v1/Stilt-Littoral-4K30.mp4)** · [Quick preview · 480p](Littoral/V2/Stilt-Littoral-V2-480p24.mp4)
 
 For a quick test of the animation, watch the front foot at about eight seconds in the second cut. The camera stays still and low to the sand, so it's easy to spot a sliding foot or a sound that lands too early. The next shot follows the walker sideways and shows how the four legs share the load.
 
@@ -25,7 +25,7 @@ For a quick test of the animation, watch the front foot at about eight seconds i
 | Model study · 49-bone rig | [Stilt-Echassier.blend](Etude/Stilt-Echassier.blend) | [Three views](Etude/Stilt-Echassier-Trois-Vues.png) |
 | First coastal cut · 16 s | [Stilt-Littoral.blend](Littoral/Stilt-Littoral.blend) | [480p · 24 fps](Littoral/Stilt-Littoral-480p24.mp4) |
 | Revised coastal cut · 25 s | [Stilt-Littoral-V2.blend](Littoral/V2/Stilt-Littoral-V2.blend) | [480p · 24 fps](Littoral/V2/Stilt-Littoral-V2-480p24.mp4) |
-| Final coastal cut · 25 s | [Stilt-Littoral-4K30.blend](Littoral/V2/4K30/Stilt-Littoral-4K30.blend) | [4K still](Littoral/V2/4K30/Stilt-Littoral-4K-Apercu.png) |
+| Final coastal cut · 25 s | [Stilt-Littoral-4K30.blend](Littoral/V2/4K30/Stilt-Littoral-4K30.blend) | [4K UHD · 30 fps](https://github.com/KleberMaker/Stilt/releases/download/stilt-v1/Stilt-Littoral-4K30.mp4) |
 | Separate studio camera test · 11 s | [Stilt-Travelling.blend](Stilt-Travelling.blend) | [4K UHD · 24 fps](Stilt-Travelling.mp4) |
 
 ## A second experiment with an existing GLB
@@ -67,4 +67,4 @@ The public scripts load the walker directly from the study scene. I checked both
 
 The six [French role briefs](Harnais/Agents/) belong to a separate experiment in coordinating specialist agents. They provide a point of comparison with the minimal prompts.
 
-Generated frame sequences, diagnostic renders, machine-specific logs and caches are omitted.
+Generated frame sequences, diagnostic renders, machine-specific logs and caches are omitted. The final film is available from the [release page](https://github.com/KleberMaker/Stilt/releases/tag/stilt-v1).
