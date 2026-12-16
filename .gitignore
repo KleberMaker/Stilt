@@ -1,0 +1,18 @@
+# Regenerated image sequences and local render state
+**/Atelier/frames/
+**/4K30/Images/
+**/Rendus/
+**/Atelier/*.log
+**/Atelier/*.lock
+**/Atelier/*.tmp
+**/Atelier/receipts.json
+**/Atelier/controle*.mp4
+**/Atelier/test-montage-*.mp4
+**/Atelier/calcul.png
+**/Atelier/assemblage-4k.mp4
+**/Suivi.html
+*.blend[0-9]*
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
